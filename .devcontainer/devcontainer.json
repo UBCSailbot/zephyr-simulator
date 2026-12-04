@@ -13,23 +13,27 @@
   "workspaceFolder": "/workspaces/boat_simulator",
 
   "runArgs": [
-    "--network=host",
-    "--ipc=host"
-    // GPU on a native Linux host: , "--device=/dev/dri"
-    // GPU under WSL2/WSLg:        , "--device=/dev/dxg"
-  ],
+  "--name=zephyr-sim",
+  "--network=host",
+  "--ipc=host",
+  "--device=/dev/dxg"
+],
 
   "containerEnv": {
-    "DISPLAY": "${localEnv:DISPLAY}",
-    "ROS_DOMAIN_ID": "42"
-    // WSLg also needs: WAYLAND_DISPLAY, XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir, LD_LIBRARY_PATH=/usr/lib/wsl/lib
-  },
+  "DISPLAY": ":0",
+  "WAYLAND_DISPLAY": "wayland-0",
+  "XDG_RUNTIME_DIR": "/mnt/wslg/runtime-dir",
+  "LD_LIBRARY_PATH": "/usr/lib/wsl/lib",
+  "ROS_DOMAIN_ID": "42"
+},
 
-  "mounts": [
-    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
-    "source=boat-sim-bashhistory,target=/home/ros/commandhistory,type=volume"
-    // WSLg also needs: source=/mnt/wslg,target=/mnt/wslg,type=bind and source=/usr/lib/wsl,target=/usr/lib/wsl,type=bind
-  ],
+  
+"mounts": [
+  "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+  "source=/mnt/wslg,target=/mnt/wslg,type=bind",
+  "source=/usr/lib/wsl,target=/usr/lib/wsl,type=bind",
+  "source=boat-sim-bashhistory,target=/home/ros/commandhistory,type=volume"
+],
 
   "postCreateCommand": "rosdep update --rosdistro lyrical",
 
